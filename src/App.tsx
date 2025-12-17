@@ -12,7 +12,7 @@ const App = () => {
     }
 
     const inputChange = (e: React.ChangeEvent<HTMLInputElement>, id: string) => {
-        setMovies(movies => movies.map(film => {
+        setMovies(prevState => prevState.map(film => {
             if (film.id === id) {
                 return {
                     ...film,
@@ -23,16 +23,25 @@ const App = () => {
         }));
     };
 
+    const remove = (id: string) => {
+        setMovies(prevState => prevState.filter(film => film.id !== id));
+    }
+
+
+
     return (
         <>
-            <div className='container'>
+            <div className='container border border-1 rounded-2 p-4'>
                 <Form addMovies={addMovies}/>
                 <p className='text-start my-3 fw-bold fs-5'>To watch list: </p>
 
+                <>
+                    <Cards
+                        movies={movies}
+                        remove={remove}
+                        inputChange={inputChange}/>
+                </>
 
-                <div className='border border-1 rounded-2 p-4'>
-                    <Cards movies={movies} inputChange={inputChange}/>
-                </div>
             </div>
 
         </>

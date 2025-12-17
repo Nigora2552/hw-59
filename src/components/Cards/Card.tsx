@@ -2,11 +2,12 @@ import React from 'react';
 
 interface Props {
     name: string;
-    index: number;
+    number: number;
+    remove: React.MouseEventHandler;
     inputChange: React.ChangeEventHandler<HTMLInputElement>;
 }
 
-const Card: React.FC<Props> = ({name,index, inputChange}) => {
+const Card: React.FC<Props> = ({name,number,remove, inputChange}) => {
 
     const inputStyle = {
         outline: 'none',
@@ -21,9 +22,9 @@ const Card: React.FC<Props> = ({name,index, inputChange}) => {
                         className='w-50  border border-0 p-2 col-5'
                         value={name}
                         onChange={inputChange}/>
-                    <span className='col-2'># {index}</span>
+                    <span className='col-2'># {number}</span>
                 </div>
-                <button type='button' className='btn fw-bold'>X</button>
+                <button type='button' onClick={remove} className='btn fw-bold'>X</button>
             </div>
         </>
     );

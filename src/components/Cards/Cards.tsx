@@ -4,17 +4,19 @@ import type {MoviesI} from "../../types";
 
 interface  Props {
     movies: MoviesI[];
+    remove: (id: string) => void;
     inputChange: (e: React.ChangeEvent<HTMLInputElement>, id: string) => void;
 }
 
-const Cards: React.FC<Props> = ({movies,inputChange}) => {
+const Cards: React.FC<Props> = ({movies,remove,inputChange}) => {
     return (
         <>
             {movies.map((movie,index) => (
                 <Card
                     key={movie.id}
                     name={movie.name}
-                    index={index + 1}
+                    number={index + 1}
+                    remove={() => remove(movie.id)}
                     inputChange={(e)=> inputChange(e, movie.id)}/>
             ))}
         </>

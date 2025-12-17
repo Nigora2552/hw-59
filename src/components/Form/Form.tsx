@@ -29,20 +29,21 @@ const Form: React.FC<Props> = ({addMovies}) => {
         } else {
            alert('Input name cant be empty!');
         }
-
+      setForm({name: ''})
     }
 
     return (
-        <form onSubmit={onSubmit}>
-            <div>
+        <form onSubmit={onSubmit} >
+            <div className='d-flex'>
                 <input
-                    className='me-5'
+                    className='form-control w-50 me-4'
                     type='text'
                     name='name'
                     value={form.name}
                     onChange={onInputChange}
-                required/>
-                <button type='submit'>Add</button>
+                    placeholder='write movies name'
+                />
+                <button type='submit' className='btn border border-black shadow rounded'>Add</button>
             </div>
         </form>
     );

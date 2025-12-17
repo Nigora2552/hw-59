@@ -6,3 +6,8 @@ export interface MoviesI {
 export interface FormMutation {
     name: string;
 }
+
+export interface JokesI {
+    id: string;
+    value: string;
+}

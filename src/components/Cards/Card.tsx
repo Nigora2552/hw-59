@@ -7,7 +7,7 @@ interface Props {
     inputChange: React.ChangeEventHandler<HTMLInputElement>;
 }
 
-const Card: React.FC<Props> = ({name,number,remove, inputChange}) => {
+const Card: React.FC<Props> = React.memo(({name,number,remove, inputChange}) => {
 
     const inputStyle = {
         outline: 'none',
@@ -28,6 +28,8 @@ const Card: React.FC<Props> = ({name,number,remove, inputChange}) => {
             </div>
         </>
     );
-};
+},(prevProps, nextProps) => {
+    return nextProps.name === prevProps.name && nextProps.number === prevProps.number
+});
 
 export default Card;
